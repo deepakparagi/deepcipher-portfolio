@@ -15,7 +15,7 @@ export default function HomePage() {
   const gh = useGitHubData();
 
   return (
-    <div className="min-h-screen bg-[#05070b] text-slate-100">
+    <div className="min-h-screen bg-[#05070b] text-slate-100 overflow-x-hidden">
       <Navbar isLive={gh.isLive} />
 
       <main>

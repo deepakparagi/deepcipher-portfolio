@@ -55,7 +55,7 @@ export default function HeroSection({ gh }: { gh: GitHubState }) {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
-          className="lg:col-span-7 space-y-6"
+          className="lg:col-span-7 space-y-6 min-w-0"
         >
           <div className="inline-flex flex-wrap items-center gap-3 px-3.5 py-1.5 rounded-full glass-panel text-xs font-mono">
             <span className="inline-flex items-center gap-1.5 text-[#00ff9d]">
@@ -78,10 +78,10 @@ export default function HeroSection({ gh }: { gh: GitHubState }) {
             </span>
           </h1>
 
-          <div className="h-8 flex items-center font-mono text-base sm:text-lg text-sky-300">
-            <span className="text-[#00ff9d] mr-2">&gt;</span>
+          <div className="min-h-[2.25rem] flex items-center font-mono text-sm sm:text-lg text-sky-300 break-words">
+            <span className="text-[#00ff9d] mr-2 shrink-0">&gt;</span>
             <span>{TYPING_TITLES[titleIdx].slice(0, charIdx)}</span>
-            <span className="w-2 h-5 bg-[#00ff9d] ml-1 animate-pulse" />
+            <span className="w-2 h-5 bg-[#00ff9d] ml-1 animate-pulse shrink-0" />
           </div>
 
           <p className="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
@@ -119,20 +119,20 @@ export default function HeroSection({ gh }: { gh: GitHubState }) {
           </div>
 
           {/* Live GitHub mini-telemetry bar */}
-          <div className="grid grid-cols-3 gap-3 pt-4 max-w-lg">
-            <div className="glass-panel rounded-xl p-3">
-              <div className="text-[11px] font-mono text-slate-400">PUBLIC REPOS</div>
-              <div className="text-xl font-bold text-white mt-0.5">{gh.user.public_repos}</div>
+          <div className="grid grid-cols-3 gap-2 sm:gap-3 pt-4 max-w-lg">
+            <div className="glass-panel rounded-xl p-2.5 sm:p-3 min-w-0">
+              <div className="text-[10px] sm:text-[11px] font-mono text-slate-400 truncate">PUBLIC REPOS</div>
+              <div className="text-lg sm:text-xl font-bold text-white mt-0.5">{gh.user.public_repos}</div>
             </div>
-            <div className="glass-panel rounded-xl p-3">
-              <div className="text-[11px] font-mono text-slate-400">LATEST PUSH</div>
-              <div className="text-sm font-mono text-[#00ff9d] mt-1 truncate">
+            <div className="glass-panel rounded-xl p-2.5 sm:p-3 min-w-0">
+              <div className="text-[10px] sm:text-[11px] font-mono text-slate-400 truncate">LATEST PUSH</div>
+              <div className="text-xs sm:text-sm font-mono text-[#00ff9d] mt-1 truncate">
                 {gh.repos[0]?.name || "Student-portal"}
               </div>
             </div>
-            <div className="glass-panel rounded-xl p-3">
-              <div className="text-[11px] font-mono text-slate-400">STATUS</div>
-              <div className="text-sm font-mono text-sky-300 mt-1">
+            <div className="glass-panel rounded-xl p-2.5 sm:p-3 min-w-0">
+              <div className="text-[10px] sm:text-[11px] font-mono text-slate-400 truncate">STATUS</div>
+              <div className="text-xs sm:text-sm font-mono text-sky-300 mt-1 truncate">
                 {gh.isLive ? "Live Synced" : "Cached Sync"}
               </div>
             </div>
@@ -143,7 +143,7 @@ export default function HeroSection({ gh }: { gh: GitHubState }) {
           initial={{ opacity: 0, scale: 0.96 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.65, delay: 0.1 }}
-          className="lg:col-span-5"
+          className="lg:col-span-5 min-w-0"
         >
           <div className="glass-panel rounded-2xl p-5 relative overflow-hidden">
             <div className="flex items-center justify-between mb-4">

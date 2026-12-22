@@ -106,8 +106,8 @@ export default function TechConstellation({ prefs }: { prefs: ExperiencePrefs })
 
       <div className="grid lg:grid-cols-12 gap-8 items-start">
         {/* 3D Constellation Viewport */}
-        <div className="lg:col-span-7 h-[380px] sm:h-[430px] obsidian-surface relative overflow-hidden">
-          <div className="absolute top-4 left-5 z-10 font-mono text-[10px] uppercase tracking-[0.2em] text-slate-500">
+        <div className="lg:col-span-7 h-[390px] sm:h-[440px] relative overflow-hidden border-y border-white/[0.08] bg-[radial-gradient(ellipse_at_center,rgba(79,70,229,0.06),transparent_72%)]">
+          <div className="absolute top-4 left-2 sm:left-4 z-10 font-mono text-[10px] uppercase tracking-[0.2em] text-slate-500">
             3D SPATIAL GRAPH · CLICK ANY NODE
           </div>
           {prefs.mounted && prefs.webglSupported ? (
@@ -128,8 +128,8 @@ export default function TechConstellation({ prefs }: { prefs: ExperiencePrefs })
         </div>
 
         {/* Selected Node Spec + Quick Index */}
-        <div className="lg:col-span-5 space-y-6">
-          <div className="border border-white/[0.1] bg-[#080a10] p-6 space-y-4">
+        <div className="lg:col-span-5 lg:border-l lg:border-white/[0.08] lg:pl-8 space-y-6">
+          <div className="space-y-4">
             <div className="flex items-center justify-between font-mono text-[11px]">
               <span className="text-cyan-300 uppercase">{activeSkill.domain}</span>
               <span

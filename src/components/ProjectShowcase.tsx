@@ -110,27 +110,27 @@ function SpatialProjectPanel({
               className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-500"
             />
           ) : (
-            <div className="w-full h-full p-6 sm:p-8 flex flex-col justify-between bg-gradient-to-br from-[#0a0e18] via-[#070910] to-[#0b0d17]">
+            <div className="w-full h-full p-6 sm:p-8 flex flex-col justify-between bg-[radial-gradient(ellipse_at_top_right,rgba(79,70,229,0.16),#05070d_68%)]">
               <div className="flex items-center justify-between font-mono text-[11px] text-slate-500">
-                <span>ARCHITECTURE BLUEPRINT // {project.repoName}</span>
-                <span className="text-cyan-300">MULTI-TIER SYSTEM</span>
+                <span>MULTI-TIER SYSTEM // {project.repoName}</span>
+                <span className="text-cyan-300">RAG + EVAL</span>
               </div>
-              <div className="grid grid-cols-3 gap-3 my-auto font-mono text-xs">
-                <div className="p-3 border border-white/10 bg-black/30">
-                  <div className="text-cyan-300 mb-1">WEB TIER</div>
-                  <div className="text-slate-300 text-[11px]">Next.js 16 · Three.js</div>
+              <div className="my-auto space-y-4">
+                <div className="flex items-center justify-between font-mono text-xs border-b border-white/[0.08] pb-3">
+                  <span className="text-slate-400">01 // INTERFACE</span>
+                  <span className="text-white">Next.js 16 · Three.js · Tailwind</span>
                 </div>
-                <div className="p-3 border border-indigo-400/30 bg-black/30">
-                  <div className="text-indigo-300 mb-1">CORE API</div>
-                  <div className="text-slate-300 text-[11px]">Spring Boot 3 · MySQL</div>
+                <div className="flex items-center justify-between font-mono text-xs border-b border-white/[0.08] pb-3">
+                  <span className="text-slate-400">02 // CORE SERVICES</span>
+                  <span className="text-indigo-200">Spring Boot 3.4 · MySQL · RBAC</span>
                 </div>
-                <div className="p-3 border border-violet-400/30 bg-black/30">
-                  <div className="text-violet-300 mb-1">ML / RAG</div>
-                  <div className="text-slate-300 text-[11px]">FastAPI · ChromaDB · Ollama</div>
+                <div className="flex items-center justify-between font-mono text-xs pb-1">
+                  <span className="text-slate-400">03 // RAG ENGINE</span>
+                  <span className="text-cyan-200">FastAPI · ChromaDB · Ollama · PyMuPDF</span>
                 </div>
               </div>
               <div className="font-mono text-[11px] text-slate-400">
-                Includes eval_harness.py, test_rag_doc.py &amp; Docker Compose stack
+                Verified repository contains eval_harness.py, test_rag_doc.py &amp; Docker Compose stack
               </div>
             </div>
           )}
@@ -286,15 +286,9 @@ export default function ProjectShowcase({ reducedMotion }: { reducedMotion: bool
                   ))}
                 </ul>
 
-                <div className="flex flex-wrap gap-2 pt-2">
-                  {selected.stack.map((tech) => (
-                    <span
-                      key={tech}
-                      className="px-2.5 py-1 border border-white/10 font-mono text-xs text-slate-200"
-                    >
-                      {tech}
-                    </span>
-                  ))}
+                <div className="font-mono text-xs text-slate-300 pt-2">
+                  <span className="text-slate-500 mr-3">STACK //</span>
+                  {selected.stack.join(" · ")}
                 </div>
               </div>
 

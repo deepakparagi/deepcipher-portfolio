@@ -32,6 +32,7 @@ function StaticCoreFallback() {
 
 export default function HeroSection({ prefs }: { prefs: ExperiencePrefs }) {
   const [scrollProgress, setScrollProgress] = useState(0);
+  const [pulseCount, setPulseCount] = useState(0);
 
   useEffect(() => {
     const onScroll = () => {
@@ -59,6 +60,7 @@ export default function HeroSection({ prefs }: { prefs: ExperiencePrefs }) {
               isMobile={prefs.isMobile}
               reducedMotion={prefs.reducedMotion}
               scrollProgress={scrollProgress}
+              pulseTrigger={pulseCount}
             />
           </WebGLBoundary>
         ) : (
@@ -69,12 +71,12 @@ export default function HeroSection({ prefs }: { prefs: ExperiencePrefs }) {
       {/* Subtle radial gradient behind typography for crisp legibility */}
       <div className="pointer-events-none absolute inset-y-0 left-0 w-full lg:w-3/5 bg-gradient-to-r from-[#040508] via-[#040508]/85 to-transparent z-10" />
 
-      <div className="relative z-20 max-w-7xl mx-auto w-full">
+      <div className="pointer-events-none relative z-20 max-w-7xl mx-auto w-full">
         <motion.div
           initial={prefs.reducedMotion ? false : { opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
-          className="w-full max-w-2xl space-y-7 sm:space-y-8 min-w-0"
+          className="pointer-events-auto w-full max-w-2xl space-y-7 sm:space-y-8 min-w-0"
         >
           <div className="flex flex-wrap items-center gap-3 font-mono text-[11px] uppercase tracking-[0.18em] sm:tracking-[0.24em] text-slate-400">
             <span className="w-8 h-px bg-cyan-400/60" />
@@ -119,10 +121,21 @@ export default function HeroSection({ prefs }: { prefs: ExperiencePrefs }) {
         </motion.div>
       </div>
 
-      {/* Minimal Scroll Indicator */}
-      <div className="absolute bottom-8 left-6 lg:left-12 z-20 flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.26em] text-slate-500">
-        <span className="w-px h-8 bg-gradient-to-b from-cyan-400/80 to-transparent" />
-        <span>Scroll to Enter Lab</span>
+      {/* Minimal Scroll Indicator + Interactive 3D Control */}
+      <div className="absolute bottom-8 left-5 right-5 sm:left-6 sm:right-6 lg:left-12 lg:right-12 max-w-7xl mx-auto z-20 flex items-center justify-between gap-4 font-mono text-[10px] uppercase tracking-[0.22em] text-slate-500 pointer-events-none">
+        <div className="flex items-center gap-3">
+          <span className="w-px h-8 bg-gradient-to-b from-cyan-400/80 to-transparent" />
+          <span>Scroll to Enter Lab</span>
+        </div>
+
+        <button
+          type="button"
+          onClick={() => setPulseCount((c) => c + 1)}
+          className="pointer-events-auto inline-flex items-center gap-2 text-cyan-300/90 hover:text-cyan-200 transition-colors cursor-pointer"
+        >
+          <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" />
+          <span>Pulse Core{pulseCount > 0 ? ` (${pulseCount})` : ""} · Drag to Orbit</span>
+        </button>
       </div>
     </section>
   );

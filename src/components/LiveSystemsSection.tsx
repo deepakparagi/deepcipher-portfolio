@@ -61,9 +61,9 @@ export default function LiveSystemsSection({ gh }: { gh: GitHubState }) {
         </div>
       )}
 
-      {/* Architectural Horizontal Telemetry Strip (replaces generic dashboard cards) */}
-      <div className="grid grid-cols-2 md:grid-cols-5 border-y border-white/[0.09] divide-y md:divide-y-0 md:divide-x divide-white/[0.09] mb-14">
-        <div className="py-6 md:pr-6">
+      {/* Typographic Telemetry Strip */}
+      <div className="grid grid-cols-2 md:grid-cols-5 border-y border-white/[0.08] py-8 gap-6 mb-14">
+        <div>
           <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-slate-500">
             Public Repos
           </div>
@@ -71,7 +71,7 @@ export default function LiveSystemsSection({ gh }: { gh: GitHubState }) {
             {gh.user.public_repos}
           </div>
         </div>
-        <div className="py-6 md:px-6">
+        <div>
           <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-slate-500">
             Stars Earned
           </div>
@@ -79,7 +79,7 @@ export default function LiveSystemsSection({ gh }: { gh: GitHubState }) {
             {gh.totalStars}
           </div>
         </div>
-        <div className="py-6 md:px-6">
+        <div>
           <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-slate-500">
             Followers
           </div>
@@ -87,7 +87,7 @@ export default function LiveSystemsSection({ gh }: { gh: GitHubState }) {
             {gh.user.followers}
           </div>
         </div>
-        <div className="py-6 md:px-6">
+        <div>
           <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-slate-500">
             Contributions (1Y)
           </div>
@@ -95,7 +95,7 @@ export default function LiveSystemsSection({ gh }: { gh: GitHubState }) {
             130
           </div>
         </div>
-        <div className="py-6 md:pl-6 col-span-2 md:col-span-1">
+        <div className="col-span-2 md:col-span-1">
           <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-slate-500">
             API Stream
           </div>
@@ -147,7 +147,7 @@ export default function LiveSystemsSection({ gh }: { gh: GitHubState }) {
             <span className="text-[11px] text-slate-500">Monthly active repositories</span>
           </div>
 
-          <div className="border border-white/[0.08] bg-[#07090f] p-4">
+          <div className="pt-2">
             <svg viewBox="0 0 600 155" className="w-full h-40 overflow-visible">
               <line x1="20" y1="120" x2="580" y2="120" stroke="rgba(226,230,240,0.08)" />
               <line x1="20" y1="76" x2="580" y2="76" stroke="rgba(226,230,240,0.05)" strokeDasharray="4 4" />

@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
+import { OrbitControls } from "@react-three/drei";
 import * as THREE from "three";
 
 const CORE_VERTEX_SHADER = /* glsl */ `
@@ -9,10 +10,12 @@ const CORE_VERTEX_SHADER = /* glsl */ `
   varying vec3 vViewPosition;
   varying vec3 vLocalPos;
   uniform float uTime;
+  uniform float uPulse;
 
   void main() {
     vLocalPos = position;
     float pulse = sin(position.x * 3.2 + uTime * 1.4) * cos(position.y * 3.2 - uTime * 1.1) * 0.045;
+    pulse += uPulse * sin(length(position) * 8.0 - uTime * 10.0) * 0.09;
     vec3 displaced = position + normal * pulse;
     vec4 mvPosition = modelViewMatrix * vec4(displaced, 1.0);
     vNormal = normalize(normalMatrix * normal);
@@ -27,6 +30,7 @@ const CORE_FRAGMENT_SHADER = /* glsl */ `
   varying vec3 vLocalPos;
   uniform float uTime;
   uniform float uHover;
+  uniform float uPulse;
 
   void main() {
     vec3 normal = normalize(vNormal);
@@ -41,8 +45,9 @@ const CORE_FRAGMENT_SHADER = /* glsl */ `
 
     vec3 energy = mix(indigo, cyan, wave);
     energy = mix(energy, violet, fresnel * 0.45);
-    vec3 color = mix(obsidian, energy, fresnel * (0.85 + uHover * 0.35) + 0.14);
-    float alpha = clamp(0.45 + fresnel * 0.55, 0.0, 0.95);
+    energy = mix(energy, vec3(0.75, 0.97, 1.0), clamp(uPulse * 0.85, 0.0, 0.85));
+    vec3 color = mix(obsidian, energy, fresnel * (0.85 + uHover * 0.35 + uPulse * 0.4) + 0.14 + uPulse * 0.18);
+    float alpha = clamp(0.45 + fresnel * 0.55 + uPulse * 0.15, 0.0, 0.96);
 
     gl_FragColor = vec4(color, alpha);
   }
@@ -52,18 +57,25 @@ function NeuralCoreMesh({
   isMobile,
   reducedMotion,
   scrollProgress,
+  pulseTrigger,
+  onPulse,
 }: {
   isMobile: boolean;
   reducedMotion: boolean;
   scrollProgress: number;
+  pulseTrigger: number;
+  onPulse?: () => void;
 }) {
   const groupRef = useRef<THREE.Group>(null);
   const cageRef = useRef<THREE.Mesh>(null);
   const ring1Ref = useRef<THREE.Mesh>(null);
   const ring2Ref = useRef<THREE.Mesh>(null);
   const ring3Ref = useRef<THREE.Mesh>(null);
+  const shockRef = useRef<THREE.Mesh>(null);
   const pointsRef = useRef<THREE.Points>(null);
   const hoverTarget = useRef(0);
+  const pulseEnergy = useRef(0);
+  const prevTrigger = useRef(pulseTrigger);
   const pointerSmooth = useRef(new THREE.Vector2(0, 0));
 
   const particleCount = isMobile ? 380 : 1150;
@@ -72,6 +84,7 @@ function NeuralCoreMesh({
     () => ({
       uTime: { value: 0 },
       uHover: { value: 0 },
+      uPulse: { value: 0 },
     }),
     []
   );
@@ -167,6 +180,13 @@ function NeuralCoreMesh({
     };
   }, [shaderMat]);
 
+  useEffect(() => {
+    if (pulseTrigger !== prevTrigger.current) {
+      prevTrigger.current = pulseTrigger;
+      pulseEnergy.current = 1;
+    }
+  }, [pulseTrigger]);
+
   useFrame((state, delta) => {
     const dt = Math.min(delta, 0.05);
     const t = state.clock.getElapsedTime();
@@ -174,12 +194,22 @@ function NeuralCoreMesh({
     pointerSmooth.current.x = THREE.MathUtils.lerp(pointerSmooth.current.x, state.pointer.x, 0.06);
     pointerSmooth.current.y = THREE.MathUtils.lerp(pointerSmooth.current.y, state.pointer.y, 0.06);
 
+    pulseEnergy.current = Math.max(0, pulseEnergy.current - dt * 1.15);
     shaderUniforms.uTime.value = reducedMotion ? 0 : t;
     shaderUniforms.uHover.value = THREE.MathUtils.lerp(
       shaderUniforms.uHover.value,
       hoverTarget.current,
       0.08
     );
+    shaderUniforms.uPulse.value = pulseEnergy.current;
+
+    if (shockRef.current) {
+      const progress = 1 - pulseEnergy.current;
+      const shockScale = 1.2 + progress * 2.4;
+      shockRef.current.scale.setScalar(shockScale);
+      const mat = shockRef.current.material as THREE.MeshBasicMaterial;
+      mat.opacity = pulseEnergy.current > 0.02 ? pulseEnergy.current * 0.65 : 0;
+    }
 
     if (groupRef.current) {
       const targetRotY = pointerSmooth.current.x * 0.42 + scrollProgress * 1.4;
@@ -259,13 +289,25 @@ function NeuralCoreMesh({
 
       <group
         ref={groupRef}
+        onClick={(e) => {
+          e.stopPropagation();
+          pulseEnergy.current = 1;
+          onPulse?.();
+        }}
         onPointerOver={() => {
           hoverTarget.current = 1;
+          document.body.style.cursor = "pointer";
         }}
         onPointerOut={() => {
           hoverTarget.current = 0;
+          document.body.style.cursor = "auto";
         }}
       >
+        {/* Expanding shockwave ring on click */}
+        <mesh ref={shockRef} rotation={[Math.PI / 2.4, 0.2, 0]}>
+          <ringGeometry args={[1.18, 1.25, 64]} />
+          <meshBasicMaterial color="#22d3ee" transparent opacity={0} side={THREE.DoubleSide} />
+        </mesh>
         {/* Inner custom GLSL energy core */}
         <mesh material={shaderMat}>
           <icosahedronGeometry args={[1.15, 4]} />
@@ -327,6 +369,16 @@ function NeuralCoreMesh({
           depthWrite={false}
         />
       </points>
+
+      {!isMobile && (
+        <OrbitControls
+          enableZoom={false}
+          enablePan={false}
+          enableDamping
+          dampingFactor={0.05}
+          rotateSpeed={0.55}
+        />
+      )}
     </>
   );
 }
@@ -335,11 +387,18 @@ export default function NeuralCoreScene({
   isMobile,
   reducedMotion,
   scrollProgress,
+  pulseTrigger = 0,
+  onPulse,
 }: {
   isMobile: boolean;
   reducedMotion: boolean;
   scrollProgress: number;
+  pulseTrigger?: number;
+  onPulse?: () => void;
 }) {
+  const [internalPulse, setInternalPulse] = useState(0);
+  const effectivePulse = pulseTrigger + internalPulse;
+
   return (
     <Canvas
       dpr={isMobile ? [1, 1.5] : [1, 2]}
@@ -351,6 +410,11 @@ export default function NeuralCoreScene({
         isMobile={isMobile}
         reducedMotion={reducedMotion}
         scrollProgress={scrollProgress}
+        pulseTrigger={effectivePulse}
+        onPulse={() => {
+          setInternalPulse((p) => p + 1);
+          onPulse?.();
+        }}
       />
     </Canvas>
   );

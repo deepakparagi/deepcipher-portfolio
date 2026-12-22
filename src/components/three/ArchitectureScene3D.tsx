@@ -166,12 +166,34 @@ function PipelineGraph({
 
   const tubeGeom = useMemo(() => new THREE.TubeGeometry(curve, 96, 0.024, 8, false), [curve]);
 
+  const ambientStars = useMemo(() => {
+    const arr = new Float32Array(180 * 3);
+    for (let i = 0; i < 180; i++) {
+      arr[i * 3] = (Math.random() - 0.5) * 18;
+      arr[i * 3 + 1] = (Math.random() - 0.5) * 9;
+      arr[i * 3 + 2] = (Math.random() - 0.5) * 12 - 2;
+    }
+    return arr;
+  }, []);
+
   return (
     <>
+      <fog attach="fog" args={["#040508", 8, 22]} />
       <ambientLight intensity={0.45} />
-      <pointLight position={[0, 4, 4]} intensity={2.2} color="#22d3ee" />
-      <pointLight position={[-5, -2, 3]} intensity={1.6} color="#4f46e5" />
-      <pointLight position={[5, -2, 3]} intensity={1.6} color="#8b5cf6" />
+      <pointLight position={[0, 4, 4]} intensity={2.4} color="#22d3ee" />
+      <pointLight position={[-5, -2, 3]} intensity={1.7} color="#4f46e5" />
+      <pointLight position={[5, -2, 3]} intensity={1.7} color="#8b5cf6" />
+
+      {/* Spatial architectural horizon grid */}
+      <gridHelper args={[26, 26, "#1b2438", "#0d121f"]} position={[0, -2.05, 0]} />
+
+      {/* Ambient depth motes */}
+      <points>
+        <bufferGeometry>
+          <bufferAttribute attach="attributes-position" args={[ambientStars, 3]} />
+        </bufferGeometry>
+        <pointsMaterial size={0.035} color="#64748b" transparent opacity={0.45} sizeAttenuation depthWrite={false} />
+      </points>
 
       {/* 3D pipeline conduit */}
       <mesh geometry={tubeGeom}>

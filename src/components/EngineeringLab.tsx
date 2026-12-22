@@ -95,10 +95,10 @@ export default function EngineeringLab({ prefs }: { prefs: ExperiencePrefs }) {
         </button>
       </div>
 
-      {/* 3D Interactive Canvas */}
-      <div className="h-[390px] sm:h-[440px] w-full obsidian-surface relative overflow-hidden mb-8">
-        <div className="absolute top-4 left-5 z-10 font-mono text-[10px] uppercase tracking-[0.2em] text-slate-500">
-          INTERACTIVE 3D SCENE · 6 PIPELINE NODES · DRAG TO ORBIT
+      {/* 3D Interactive Canvas — seamless atmospheric chamber */}
+      <div className="h-[400px] sm:h-[460px] w-full relative overflow-hidden mb-10 border-y border-white/[0.08] bg-[radial-gradient(ellipse_at_center,rgba(34,211,238,0.06),transparent_72%)]">
+        <div className="absolute top-4 left-2 sm:left-4 z-10 font-mono text-[10px] uppercase tracking-[0.22em] text-slate-500">
+          WEBGL PIPELINE · CLICK NODES OR DRAG TO ORBIT
         </div>
 
         {prefs.mounted && prefs.webglSupported ? (
@@ -154,19 +154,19 @@ export default function EngineeringLab({ prefs }: { prefs: ExperiencePrefs }) {
             <p className="text-sm text-slate-300 leading-relaxed">{stage.implementation}</p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 font-mono text-[11px]">
-            <span className="text-slate-500 mr-1">VERIFIED IN:</span>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[11px]">
+            <span className="text-slate-500">VERIFIED IN</span>
             {stage.usedIn.map((repo) => (
-              <span key={repo} className="px-2.5 py-0.5 border border-white/10 text-slate-200">
+              <span key={repo} className="text-slate-200">
                 {repo}
               </span>
             ))}
           </div>
         </div>
 
-        <div className="lg:col-span-5 bg-[#080a10] border border-white/[0.08] p-5 space-y-4">
+        <div className="lg:col-span-5 lg:border-l lg:border-white/[0.08] lg:pl-8 space-y-4">
           <div className="flex items-center justify-between font-mono text-[11px] text-slate-400">
-            <span>STAGE PAYLOAD</span>
+            <span>STAGE TELEMETRY</span>
             <span className="text-cyan-300">{stage.protocols.join(" · ")}</span>
           </div>
           <pre className="font-mono text-xs text-cyan-200/90 overflow-x-auto leading-relaxed whitespace-pre-wrap">

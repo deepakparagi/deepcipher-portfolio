@@ -1,176 +1,128 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, Github, Terminal, Sparkles, MapPin } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 import { PROFILE_INFO } from "@/data/portfolioData";
-import { GitHubState } from "@/hooks/useGitHubData";
+import { ExperiencePrefs } from "@/hooks/useExperiencePrefs";
+import WebGLBoundary from "@/components/WebGLBoundary";
+import MagneticButton from "@/components/MagneticButton";
 
-const TYPING_TITLES = [
-  "AI Systems Engineer",
-  "GenAI & LLM Application Architect",
-  "RAG Pipeline Builder (ChromaDB + Ollama)",
-  "FastAPI & Next.js Full-Stack Developer",
-];
+const NeuralCoreScene = dynamic(() => import("@/components/three/NeuralCoreScene"), {
+  ssr: false,
+  loading: () => (
+    <div className="w-full h-full flex items-center justify-center">
+      <div className="w-40 h-40 rounded-full border border-cyan-400/20 animate-pulse" />
+    </div>
+  ),
+});
 
-export default function HeroSection({ gh }: { gh: GitHubState }) {
-  const [titleIdx, setTitleIdx] = useState(0);
-  const [charIdx, setCharIdx] = useState(0);
-  const [deleting, setDeleting] = useState(false);
+function StaticCoreFallback() {
+  return (
+    <div className="w-full h-full flex items-center justify-center relative">
+      <div className="w-64 h-64 rounded-full border border-cyan-400/20 flex items-center justify-center">
+        <div className="w-44 h-44 rounded-full border border-indigo-500/30 flex items-center justify-center">
+          <div className="w-24 h-24 rounded-full bg-gradient-to-br from-cyan-500/20 via-indigo-500/20 to-violet-500/20 border border-slate-400/20" />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default function HeroSection({ prefs }: { prefs: ExperiencePrefs }) {
+  const [scrollProgress, setScrollProgress] = useState(0);
 
   useEffect(() => {
-    const current = TYPING_TITLES[titleIdx];
-    const timeout = setTimeout(
-      () => {
-        if (!deleting && charIdx < current.length) {
-          setCharIdx((c) => c + 1);
-        } else if (!deleting && charIdx === current.length) {
-          setDeleting(true);
-        } else if (deleting && charIdx > 0) {
-          setCharIdx((c) => c - 1);
-        } else {
-          setDeleting(false);
-          setTitleIdx((i) => (i + 1) % TYPING_TITLES.length);
-        }
-      },
-      !deleting && charIdx === current.length ? 1600 : deleting ? 28 : 52
-    );
-    return () => clearTimeout(timeout);
-  }, [charIdx, deleting, titleIdx]);
-
-  const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
+    const onScroll = () => {
+      const h = window.innerHeight || 1;
+      setScrollProgress(Math.min(1, Math.max(0, window.scrollY / h)));
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
     <section
-      id="hero"
-      className="relative min-h-screen pt-28 pb-16 px-4 sm:px-6 lg:px-8 flex items-center tech-grid overflow-hidden"
+      id="intro"
+      className="relative min-h-screen w-full overflow-hidden flex items-center pt-20 pb-16 px-6 lg:px-12 hairline-grid"
     >
-      {/* Ambient radial lighting */}
-      <div className="pointer-events-none absolute -top-24 -left-24 w-96 h-96 rounded-full bg-[#00ff9d]/10 blur-[120px]" />
-      <div className="pointer-events-none absolute bottom-0 right-0 w-[28rem] h-[28rem] rounded-full bg-sky-500/10 blur-[140px]" />
-      <div className="pointer-events-none absolute top-1/3 right-1/4 w-72 h-72 rounded-full bg-purple-500/10 blur-[120px]" />
+      {/* Atmospheric obsidian lighting */}
+      <div className="pointer-events-none absolute -top-40 left-1/4 w-[36rem] h-[36rem] rounded-full bg-indigo-600/12 blur-[150px]" />
+      <div className="pointer-events-none absolute bottom-0 right-1/4 w-[30rem] h-[30rem] rounded-full bg-cyan-500/10 blur-[140px]" />
 
-      <div className="max-w-7xl mx-auto w-full grid lg:grid-cols-12 gap-12 items-center relative z-10">
+      {/* Right / Background 3D Neural Core Canvas */}
+      <div className="absolute inset-0 lg:left-[28%] z-0 opacity-90">
+        {prefs.mounted && prefs.webglSupported ? (
+          <WebGLBoundary fallback={<StaticCoreFallback />}>
+            <NeuralCoreScene
+              isMobile={prefs.isMobile}
+              reducedMotion={prefs.reducedMotion}
+              scrollProgress={scrollProgress}
+            />
+          </WebGLBoundary>
+        ) : (
+          <StaticCoreFallback />
+        )}
+      </div>
+
+      {/* Subtle radial gradient behind typography for crisp legibility */}
+      <div className="pointer-events-none absolute inset-y-0 left-0 w-full lg:w-3/5 bg-gradient-to-r from-[#040508] via-[#040508]/85 to-transparent z-10" />
+
+      <div className="relative z-20 max-w-7xl mx-auto w-full">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={prefs.reducedMotion ? false : { opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="lg:col-span-7 space-y-6 min-w-0"
+          transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
+          className="max-w-2xl space-y-8"
         >
-          <div className="inline-flex flex-wrap items-center gap-3 px-3.5 py-1.5 rounded-full glass-panel text-xs font-mono">
-            <span className="inline-flex items-center gap-1.5 text-[#00ff9d]">
-              <span className="w-2 h-2 rounded-full bg-[#00ff9d] animate-pulse" />
-              ONLINE
-            </span>
-            <span className="text-slate-600">|</span>
-            <span className="text-slate-300 inline-flex items-center gap-1">
-              <MapPin className="w-3.5 h-3.5 text-sky-400" />
-              {PROFILE_INFO.location}
-            </span>
-            <span className="text-slate-600">|</span>
-            <span className="text-purple-300">{PROFILE_INFO.company}</span>
+          <div className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.24em] text-slate-400">
+            <span className="w-8 h-px bg-cyan-400/60" />
+            <span>DeepCipherAI · Research &amp; Systems</span>
           </div>
 
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.08]">
-            {PROFILE_INFO.name}
-            <span className="block mt-2 text-transparent bg-clip-text bg-gradient-to-r from-[#00ff9d] via-sky-400 to-purple-400 text-2xl sm:text-3xl lg:text-4xl font-semibold">
-              {PROFILE_INFO.headline}
-            </span>
-          </h1>
-
-          <div className="min-h-[2.25rem] flex items-center font-mono text-sm sm:text-lg text-sky-300 break-words">
-            <span className="text-[#00ff9d] mr-2 shrink-0">&gt;</span>
-            <span>{TYPING_TITLES[titleIdx].slice(0, charIdx)}</span>
-            <span className="w-2 h-5 bg-[#00ff9d] ml-1 animate-pulse shrink-0" />
+          <div className="space-y-3">
+            <p className="font-mono text-xs sm:text-sm tracking-[0.28em] uppercase text-cyan-300">
+              {PROFILE_INFO.name}
+            </p>
+            <h1 className="font-display text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-white leading-[0.98]">
+              AI ENGINEER
+              <span className="block mt-2 text-transparent bg-clip-text bg-gradient-to-r from-slate-100 via-cyan-200 to-indigo-300">
+                {PROFILE_INFO.headline}
+              </span>
+            </h1>
           </div>
 
-          <p className="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
-            Building practical AI-powered applications and full-stack software systems—from{" "}
-            <span className="text-white font-medium">ChromaDB + Ollama RAG pipelines</span> and{" "}
-            <span className="text-white font-medium">Scikit-Learn NLP services</span> to{" "}
-            <span className="text-white font-medium">FastAPI</span> backends and interactive{" "}
-            <span className="text-white font-medium">Next.js / TypeScript</span> platforms.
+          <p className="text-base sm:text-lg text-slate-300/90 leading-relaxed max-w-xl font-light">
+            {PROFILE_INFO.subline}
           </p>
 
-          <div className="flex flex-wrap gap-3 pt-2">
-            <a
-              href="#projects"
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#00ff9d] text-slate-950 font-semibold text-sm hover:bg-[#34ffa8] transition-colors"
+          <div className="flex flex-wrap items-center gap-4 pt-2">
+            <MagneticButton
+              href="#work"
+              className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-white text-[#040508] text-xs font-mono font-semibold uppercase tracking-widest hover:bg-cyan-200"
             >
-              Explore Project Lab
-              <ArrowRight className="w-4 h-4" />
-            </a>
-            <a
-              href="#terminal"
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl glass-panel text-slate-100 font-mono text-sm hover:border-[#38bdf8]/60 transition-colors"
-            >
-              <Terminal className="w-4 h-4 text-[#38bdf8]" />
-              Launch Terminal
-            </a>
-            <a
+              Explore My Work
+              <ArrowDownRight className="w-4 h-4" />
+            </MagneticButton>
+
+            <MagneticButton
               href={PROFILE_INFO.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl glass-panel text-slate-200 text-sm hover:border-slate-500 transition-colors"
+              className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full border border-white/15 bg-white/[0.03] text-slate-200 text-xs font-mono uppercase tracking-widest hover:border-cyan-400/60 hover:text-white"
             >
-              <Github className="w-4 h-4" />
-              GitHub
-            </a>
-          </div>
-
-          {/* Live GitHub mini-telemetry bar */}
-          <div className="grid grid-cols-3 gap-2 sm:gap-3 pt-4 max-w-lg">
-            <div className="glass-panel rounded-xl p-2.5 sm:p-3 min-w-0">
-              <div className="text-[10px] sm:text-[11px] font-mono text-slate-400 truncate">PUBLIC REPOS</div>
-              <div className="text-lg sm:text-xl font-bold text-white mt-0.5">{gh.user.public_repos}</div>
-            </div>
-            <div className="glass-panel rounded-xl p-2.5 sm:p-3 min-w-0">
-              <div className="text-[10px] sm:text-[11px] font-mono text-slate-400 truncate">LATEST PUSH</div>
-              <div className="text-xs sm:text-sm font-mono text-[#00ff9d] mt-1 truncate">
-                {gh.repos[0]?.name || "Student-portal"}
-              </div>
-            </div>
-            <div className="glass-panel rounded-xl p-2.5 sm:p-3 min-w-0">
-              <div className="text-[10px] sm:text-[11px] font-mono text-slate-400 truncate">STATUS</div>
-              <div className="text-xs sm:text-sm font-mono text-sky-300 mt-1 truncate">
-                {gh.isLive ? "Live Synced" : "Cached Sync"}
-              </div>
-            </div>
+              GitHub Profile
+              <ArrowUpRight className="w-4 h-4 text-cyan-300" />
+            </MagneticButton>
           </div>
         </motion.div>
+      </div>
 
-        <motion.div
-          initial={{ opacity: 0, scale: 0.96 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.65, delay: 0.1 }}
-          className="lg:col-span-5 min-w-0"
-        >
-          <div className="glass-panel rounded-2xl p-5 relative overflow-hidden">
-            <div className="flex items-center justify-between mb-4">
-              <span className="font-mono text-xs text-slate-400 flex items-center gap-1.5">
-                <Sparkles className="w-3.5 h-3.5 text-[#00ff9d]" />
-                OPERATOR IDENTITY // V2.6
-              </span>
-              <span className="font-mono text-[11px] text-[#38bdf8]">
-                {gh.user.company || "DeepCipherAI"}
-              </span>
-            </div>
-
-            <div className="relative rounded-xl overflow-hidden border border-slate-800 aspect-[4/4.2] bg-slate-950">
-              <img
-                src={`${basePath}/images/deepak-portrait.jpg`}
-                alt="Deepak Paragi"
-                className="w-full h-full object-cover object-top"
-              />
-              <div className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-[#05070b] via-[#05070b]/80 to-transparent">
-                <div className="font-mono text-xs text-[#00ff9d]">$ focus --active</div>
-                <div className="text-sm text-slate-100 font-medium mt-0.5">
-                  LLM Applications · RAG · FastAPI · Next.js
-                </div>
-              </div>
-            </div>
-          </div>
-        </motion.div>
+      {/* Minimal Scroll Indicator */}
+      <div className="absolute bottom-8 left-6 lg:left-12 z-20 flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.26em] text-slate-500">
+        <span className="w-px h-8 bg-gradient-to-b from-cyan-400/80 to-transparent" />
+        <span>Scroll to Enter Lab</span>
       </div>
     </section>
   );

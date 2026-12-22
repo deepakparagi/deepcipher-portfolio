@@ -1,16 +1,16 @@
 "use client";
 
 import { useState } from "react";
-import { Menu, X, Terminal, Cpu } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { PROFILE_INFO } from "@/data/portfolioData";
 
-const NAV_ITEMS = [
-  { label: "Overview", href: "#hero" },
+const LINKS = [
+  { label: "Identity", href: "#identity" },
+  { label: "Lab 3D", href: "#lab" },
+  { label: "Work", href: "#work" },
+  { label: "Systems", href: "#systems" },
+  { label: "Constellation", href: "#constellation" },
   { label: "Terminal", href: "#terminal" },
-  { label: "Telemetry", href: "#github" },
-  { label: "Project Lab", href: "#projects" },
-  { label: "Architecture", href: "#architecture" },
-  { label: "Skills", href: "#skills" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -18,72 +18,59 @@ export default function Navbar({ isLive }: { isLive: boolean }) {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="fixed top-0 inset-x-0 z-50 border-b border-slate-800/70 bg-[#05070b]/85 backdrop-blur-xl">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-        <a href="#hero" className="flex items-center gap-2.5 group">
-          <div className="w-8 h-8 rounded-lg bg-[#0b1322] border border-[#00ff9d]/40 flex items-center justify-center group-hover:border-[#00ff9d] transition-colors">
-            <Cpu className="w-4 h-4 text-[#00ff9d]" />
-          </div>
-          <div className="flex flex-col">
-            <span className="font-mono text-sm font-semibold tracking-tight text-slate-100">
-              DEEPCIPHER<span className="text-[#00ff9d]">.LAB</span>
-            </span>
-            <span className="font-mono text-[10px] text-slate-400 leading-none">
-              @{PROFILE_INFO.username}
-            </span>
-          </div>
+    <header className="fixed top-0 inset-x-0 z-50 bg-[#040508]/75 backdrop-blur-xl border-b border-white/[0.06]">
+      <div className="max-w-7xl mx-auto px-6 lg:px-10 h-16 flex items-center justify-between">
+        <a href="#intro" className="flex items-center gap-3 group">
+          <span className="w-2 h-2 rounded-full bg-cyan-400 group-hover:scale-125 transition-transform" />
+          <span className="font-mono text-xs tracking-[0.22em] uppercase text-slate-200">
+            DeepCipher <span className="text-slate-500">//</span>{" "}
+            <span className="text-cyan-300">{PROFILE_INFO.name}</span>
+          </span>
         </a>
 
-        <nav className="hidden md:flex items-center gap-6">
-          {NAV_ITEMS.map((item) => (
+        <nav className="hidden lg:flex items-center gap-7">
+          {LINKS.map((l) => (
             <a
-              key={item.href}
-              href={item.href}
-              className="text-xs font-mono uppercase tracking-wider text-slate-400 hover:text-[#00ff9d] transition-colors"
+              key={l.href}
+              href={l.href}
+              className="font-mono text-[11px] tracking-[0.16em] uppercase text-slate-400 hover:text-white transition-colors"
             >
-              {item.label}
+              {l.label}
             </a>
           ))}
         </nav>
 
-        <div className="hidden md:flex items-center gap-3">
-          <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900/90 border border-slate-800 text-[11px] font-mono text-slate-300">
+        <div className="hidden lg:flex items-center gap-4">
+          <span className="font-mono text-[11px] text-slate-400 flex items-center gap-2">
             <span
-              className={`w-2 h-2 rounded-full ${
-                isLive ? "bg-[#00ff9d] animate-pulse" : "bg-sky-400"
+              className={`w-1.5 h-1.5 rounded-full ${
+                isLive ? "bg-cyan-400 animate-pulse" : "bg-indigo-400"
               }`}
             />
-            {isLive ? "GH API LIVE" : "VERIFIED SNAPSHOT"}
+            {isLive ? "GH LIVE" : "SYNCED"}
           </span>
-          <a
-            href="#terminal"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#00ff9d]/10 border border-[#00ff9d]/40 text-xs font-mono text-[#00ff9d] hover:bg-[#00ff9d]/20 transition-colors"
-          >
-            <Terminal className="w-3.5 h-3.5" />
-            CLI
-          </a>
         </div>
 
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
-          aria-label="Toggle navigation menu"
-          className="md:hidden p-2 rounded-lg border border-slate-800 text-slate-300 hover:text-[#00ff9d]"
+          aria-label="Toggle menu"
+          className="lg:hidden p-2 text-slate-300 hover:text-white"
         >
           {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
         </button>
       </div>
 
       {open && (
-        <div className="md:hidden border-t border-slate-800 bg-[#070a11] px-4 py-4 space-y-2">
-          {NAV_ITEMS.map((item) => (
+        <div className="lg:hidden border-t border-white/[0.06] bg-[#06080e] px-6 py-4 space-y-2">
+          {LINKS.map((l) => (
             <a
-              key={item.href}
-              href={item.href}
+              key={l.href}
+              href={l.href}
               onClick={() => setOpen(false)}
-              className="block py-2 px-3 rounded-lg text-sm font-mono text-slate-300 hover:bg-slate-900 hover:text-[#00ff9d]"
+              className="block py-2 font-mono text-xs uppercase tracking-widest text-slate-300 hover:text-cyan-300"
             >
-              {item.label}
+              {l.label}
             </a>
           ))}
         </div>

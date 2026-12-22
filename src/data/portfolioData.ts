@@ -2,6 +2,7 @@ export type ProjectCategory = "AI / ML" | "GenAI / LLM" | "Full Stack" | "Studio
 
 export interface PortfolioProject {
   id: string;
+  index: string;
   repoName: string;
   title: string;
   tagline: string;
@@ -9,11 +10,13 @@ export interface PortfolioProject {
   categories: ProjectCategory[];
   problem: string;
   architecture: string;
+  implementation: string;
   highlights: string[];
   stack: string[];
   githubUrl: string;
   liveUrl?: string;
-  status: "Production / Live" | "Verified Build" | "Architecture Concept";
+  screenshot?: string;
+  status: "Live Deployment" | "Verified Codebase" | "Architecture Concept";
   period: string;
 }
 
@@ -22,7 +25,9 @@ export interface ArchitectureStage {
   step: string;
   title: string;
   shortLabel: string;
-  accent: "emerald" | "blue" | "purple";
+  position: [number, number, number];
+  geometry: "icosahedron" | "box" | "octahedron" | "dodecahedron" | "torusKnot" | "sphere";
+  color: string;
   purpose: string;
   implementation: string;
   protocols: string[];
@@ -30,21 +35,34 @@ export interface ArchitectureStage {
   samplePayload: string;
 }
 
-export interface SkillItem {
+export type SkillDomain =
+  | "Programming"
+  | "AI / ML"
+  | "GenAI / LLM"
+  | "Backend"
+  | "Frontend"
+  | "Databases"
+  | "Developer Tools";
+
+export interface SkillNode {
+  id: string;
   name: string;
-  category: "Languages" | "AI / GenAI / ML" | "Backend & Databases" | "Frontend & Motion" | "Developer Tools";
-  tier: "Core Engineering" | "Applied in Projects";
+  domain: SkillDomain;
+  tier: "Core Skill" | "Used in Implementation";
   description: string;
   project: string;
-  application: string;
+  practicalUse: string;
+  position: [number, number, number];
 }
 
 export const PROFILE_INFO = {
   username: "deepakparagi",
   name: "Deepak Paragi",
-  role: "AI Engineer · GenAI & LLM Systems · Full-Stack Developer",
-  headline: "Building Intelligent Systems. Engineering the Future with AI.",
-  company: "DeepCipherAI / DeepCipher Studio",
+  role: "AI Engineer · GenAI · LLM Applications · Full-Stack AI Systems",
+  headline: "BUILDING INTELLIGENT SYSTEMS.",
+  subline:
+    "Engineering practical AI applications, intelligent systems, and software experiences.",
+  company: "DeepCipher Studio / DeepCipherAI",
   location: "Bengaluru, India",
   email: "deepakparagi03@gmail.com",
   githubUrl: "https://github.com/deepakparagi",
@@ -61,177 +79,216 @@ export const PROFILE_INFO = {
 export const VERIFIED_PROJECTS: PortfolioProject[] = [
   {
     id: "student-portal",
+    index: "01",
     repoName: "Student-portal",
     title: "Smart Study Portal",
-    tagline: "Multi-tier AI educational platform with local RAG, document ingestion, and factual quiz grounding.",
+    tagline:
+      "Multi-tier AI educational platform with local RAG, document ingestion, and factual quiz grounding.",
     category: "GenAI / LLM",
     categories: ["GenAI / LLM", "AI / ML", "Full Stack"],
     problem:
-      "Students studying from dense PDFs, slides, and Word notes need grounded question-answering, automated study plans, and quizzes without hallucinated facts.",
+      "Students studying from dense PDFs, slides, and Word documents need grounded Q&A, study schedules, and factual quizzes without hallucinated answers.",
     architecture:
-      "Four-tier decoupled architecture: Next.js 16 + React 19 + Three.js web frontend communicating with a Spring Boot 3.4 (Java 21) + MySQL core API and a FastAPI Python ML/RAG service running PyMuPDF, sentence-transformers, ChromaDB, and Ollama.",
+      "Four-tier decoupled system: Next.js 16 + React 19 + Three.js frontend, Spring Boot 3.4 (Java 21) + MySQL core service, and a FastAPI Python ML/RAG service.",
+    implementation:
+      "Implemented ml/app/main.py, ml/app/vector_store.py, and ml/app/ollama_client.py with PyMuPDF/python-docx parsing, sentence-transformers embeddings, persistent ChromaDB retrieval, Ollama inference, and eval_harness.py.",
     highlights: [
-      "Document ingestion pipeline for PDF, DOCX, PPTX, and spreadsheets (PyMuPDF, python-docx, openpyxl, python-pptx)",
-      "Persistent local ChromaDB vector store with sentence-transformers embeddings and metadata filtering",
-      "Local LLM orchestration via Ollama with custom RAG evaluation harnesses (eval_harness.py & test_rag_doc.py)",
-      "Dedicated Student, Parent, and Admin role-based portals secured with JWT and Spring Security",
+      "Document ingestion for PDF, DOCX, PPTX, and XLSX via PyMuPDF, python-docx, python-pptx, and openpyxl",
+      "Persistent local ChromaDB vector store with metadata filtering and sentence-transformers embeddings",
+      "Local LLM orchestration with Ollama + Modelfile.tutor and automated RAG test suites (test_rag_doc.py)",
+      "Role-isolated Student, Parent, and Admin workflows backed by Spring Boot & Flyway-managed MySQL",
     ],
-    stack: ["Python", "FastAPI", "ChromaDB", "Sentence-Transformers", "Ollama", "PyMuPDF", "Next.js 16", "Spring Boot 3", "MySQL", "Docker"],
+    stack: [
+      "Python",
+      "FastAPI",
+      "ChromaDB",
+      "Sentence-Transformers",
+      "Ollama",
+      "PyMuPDF",
+      "Next.js 16",
+      "Spring Boot 3",
+      "MySQL",
+      "Docker",
+    ],
     githubUrl: "https://github.com/deepakparagi/Student-portal",
-    status: "Verified Build",
+    status: "Verified Codebase",
     period: "2026",
   },
   {
     id: "outreach-platform",
+    index: "02",
     repoName: "outreach-platform",
     title: "Outreach Platform",
-    tagline: "Multi-tenant AI email campaign engine with spreadsheet ingestion, LLM drafting, and idempotent dispatch.",
+    tagline:
+      "Multi-tenant AI email outreach engine with spreadsheet ingestion, LLM drafting, and idempotent dispatch.",
     category: "GenAI / LLM",
     categories: ["GenAI / LLM", "Full Stack"],
     problem:
-      "Manual cold outreach and NGO/job campaigns don't scale cleanly when every recipient requires context-aware personalization, attachment handling, and safe rate-controlled delivery.",
+      "Manual outreach across spreadsheets does not scale when every message requires recipient context, file attachments, and safe pacing.",
     architecture:
-      "Async FastAPI + SQLAlchemy + Alembic + PostgreSQL backend with PyJWT authentication, Fernet credential encryption, OpenAI-compatible LLM drafting, and a Next.js 15 + React 19 real-time dispatch board.",
+      "Async FastAPI + SQLAlchemy + Alembic + PostgreSQL backend paired with a Next.js 15 + React 19 real-time campaign dispatch board and Docker Compose orchestration.",
+    implementation:
+      "Built spreadsheet column mapping via Pandas/OpenPyXL, OpenAI-compatible LLM letter drafting, Fernet credential encryption (cryptography), PyJWT auth, SlowAPI rate limits, and pytest-asyncio coverage.",
     highlights: [
-      "Pandas & OpenPyXL spreadsheet ingestion with flexible column mapping and live row previews",
-      "Dry-run-first safety, crash-safe idempotency, and randomized human-paced email dispatch",
-      "Encrypted provider credential storage (cryptography/Fernet) and SlowAPI rate limiting",
-      "Docker Compose deployment configuration and pytest-asyncio backend test suite",
+      "Pandas & OpenPyXL ingestion with live row previews before dispatch",
+      "Dry-run-first safety, crash-safe idempotency, and randomized human-paced delivery",
+      "Encrypted provider key storage (Fernet) and PostgreSQL persistence via SQLAlchemy + Alembic",
     ],
-    stack: ["Python", "FastAPI", "SQLAlchemy", "PostgreSQL", "Alembic", "OpenAI SDK", "Pandas", "Next.js 15", "TypeScript", "Docker"],
+    stack: [
+      "Python",
+      "FastAPI",
+      "SQLAlchemy",
+      "PostgreSQL",
+      "OpenAI SDK",
+      "Pandas",
+      "Next.js 15",
+      "TypeScript",
+      "Docker",
+    ],
     githubUrl: "https://github.com/deepakparagi/outreach-platform",
-    status: "Verified Build",
+    screenshot: "/images/projects/outreach-platform.png",
+    status: "Verified Codebase",
     period: "2026",
   },
   {
     id: "cinepulse-ai",
+    index: "03",
     repoName: "cinepulse-ai-sentiment-analysis",
-    title: "CinePulse AI",
-    tagline: "Explainable movie review sentiment analysis engine with TF-IDF + Logistic Regression and real-time analytics.",
+    title: "CinePulse AI (SentimentAI)",
+    tagline:
+      "Explainable sentiment analysis platform pairing a Flask + Scikit-Learn NLP pipeline with a React 19 telemetry dashboard.",
     category: "AI / ML",
     categories: ["AI / ML", "Full Stack"],
     problem:
-      "Review teams and analysts need fast, interpretable sentiment classification across user reviews rather than opaque black-box scores.",
+      "Analysts need fast, transparent sentiment predictions with clear polarity weighting rather than opaque model outputs.",
     architecture:
-      "Flask 3 + Gunicorn REST API serving a serialized Scikit-Learn TF-IDF + Logistic Regression NLP pipeline (with NLTK preprocessing and joblib persistence) paired with a React 19 + TypeScript + Recharts dashboard.",
+      "Flask 3 + Gunicorn inference API serving a serialized Scikit-Learn TF-IDF + Logistic Regression classifier connected to a React 19 + TypeScript + Recharts client.",
+    implementation:
+      "Trained and exported TF-IDF + Logistic Regression pipeline with NLTK preprocessing, Pandas, and joblib; integrated live sentiment momentum charts in React with Recharts and Framer Motion.",
     highlights: [
-      "Explainable NLP classification pipeline using TF-IDF vectorization and Logistic Regression",
-      "NLTK tokenization/preprocessing with Pandas data workflows and joblib model serialization",
-      "Interactive React 19 analytics UI with Recharts visualizations and Framer Motion transitions",
-      "Live production frontend deployed on Vercel",
+      "TF-IDF vectorization + Logistic Regression classifier for interpretable polarity scoring",
+      "NLTK text preprocessing and joblib model persistence in Python",
+      "Live React 19 analytics UI deployed on Vercel",
     ],
-    stack: ["Python", "Flask", "Scikit-Learn", "NLTK", "Pandas", "React 19", "TypeScript", "Recharts", "Tailwind CSS"],
+    stack: [
+      "Python",
+      "Flask",
+      "Scikit-Learn",
+      "NLTK",
+      "Pandas",
+      "React 19",
+      "TypeScript",
+      "Recharts",
+    ],
     githubUrl: "https://github.com/deepakparagi/cinepulse-ai-sentiment-analysis",
     liveUrl: "https://cinepulse-ai-sentiment-analysis.vercel.app",
-    status: "Production / Live",
+    screenshot: "/images/projects/cinepulse-ai.png",
+    status: "Live Deployment",
     period: "2026",
   },
   {
     id: "ai-fitness-coach",
+    index: "04",
     repoName: "ai-fitness-coach",
     title: "AI Fitness Coach",
-    tagline: "Next.js LLM assistant generating personalized 7-day workout & nutrition plans with voice playback and PDF export.",
+    tagline:
+      "Next.js 14 LLM coaching app generating structured 7-day workout & nutrition plans with voice playback and PDF export.",
     category: "GenAI / LLM",
     categories: ["GenAI / LLM", "Full Stack"],
     problem:
-      "Generic fitness templates fail to adapt to individual body metrics, equipment availability, and dietary constraints.",
+      "Static fitness templates fail to personalize training volume and meal guidelines around individual user constraints.",
     architecture:
-      "Next.js 14 + TypeScript full-stack application invoking OpenAI-compatible LLMs via OpenRouter to synthesize structured 7-day plans, paired with Web Speech voice output and jsPDF export.",
+      "Next.js 14 + TypeScript full-stack app integrating OpenAI SDK / OpenRouter LLM generation, Web Speech API playback, and jsPDF client export.",
+    implementation:
+      "Structured prompt generation in TypeScript via openai SDK routed through OpenRouter, paired with Framer Motion transitions and responsive plan export.",
     highlights: [
-      "Structured LLM prompt engineering via OpenAI SDK / OpenRouter for 7-day routines and meal plans",
-      "Browser Web Speech API integration for spoken coaching playback",
-      "Client-side PDF generation with jsPDF and Framer Motion UI transitions",
-      "Deployed live on Vercel",
+      "Dynamic 7-day workout and diet plan synthesis via OpenAI SDK / OpenRouter",
+      "Web Speech API voice readout and one-click jsPDF document export",
+      "Production Vercel deployment",
     ],
-    stack: ["Next.js 14", "TypeScript", "React", "OpenAI SDK", "OpenRouter", "Framer Motion", "jsPDF", "Tailwind CSS"],
+    stack: [
+      "Next.js 14",
+      "TypeScript",
+      "OpenAI SDK",
+      "OpenRouter",
+      "Framer Motion",
+      "jsPDF",
+      "Tailwind CSS",
+    ],
     githubUrl: "https://github.com/deepakparagi/ai-fitness-coach",
     liveUrl: "https://ai-fitness-coach-cyan.vercel.app",
-    status: "Production / Live",
+    screenshot: "/images/projects/ai-fitness-coach.png",
+    status: "Live Deployment",
     period: "2026",
   },
   {
     id: "khans-fitness",
+    index: "05",
     repoName: "Khans_Fitness",
     title: "Khan's Fitness AI Platform",
-    tagline: "Production fitness & AI workout/diet web platform integrated with Claude API and interactive 3D scenes.",
+    tagline:
+      "Production fitness platform integrating Claude API recommendations with Three.js and GSAP motion.",
     category: "GenAI / LLM",
     categories: ["GenAI / LLM", "Studio & Web", "Full Stack"],
     problem:
-      "Turn a static gym brochure site into an interactive product offering tailored BMI insights, workout routines, and diet recommendations.",
+      "Transform a conventional gym site into an interactive coaching tool delivering personalized workout & nutrition guidance.",
     architecture:
-      "Next.js + TypeScript web application integrating Claude API for personalized fitness recommendations alongside Three.js / React Three Fiber visuals, GSAP, Radix UI, and Zustand state management.",
+      "Next.js + TypeScript web application pairing Claude API prompt workflows with React Three Fiber, GSAP, Zustand, and Radix UI.",
+    implementation:
+      "Implemented Claude API workout/BMI guidance alongside 3D scenes (Three.js / Drei) and GSAP scroll choreography.",
     highlights: [
-      "Claude API integration for personalized workout & nutrition guidance",
-      "Interactive 3D elements via Three.js & React Three Fiber plus GSAP scroll choreography",
-      "Accessible Radix UI dialogs/tabs, Zustand state, and jsPDF export",
+      "Claude API integration for tailored workout & diet guidance",
+      "Three.js / React Three Fiber visuals and GSAP animation timelines",
+      "Deployed live on Vercel",
     ],
-    stack: ["Next.js", "TypeScript", "Claude API", "Three.js", "GSAP", "Framer Motion", "Zustand", "Tailwind CSS"],
+    stack: [
+      "Next.js",
+      "TypeScript",
+      "Claude API",
+      "Three.js",
+      "GSAP",
+      "Zustand",
+      "Tailwind CSS",
+    ],
     githubUrl: "https://github.com/deepakparagi/Khans_Fitness",
     liveUrl: "https://khans-fitness.vercel.app",
-    status: "Production / Live",
+    screenshot: "/images/projects/khans-fitness.png",
+    status: "Live Deployment",
     period: "2026",
   },
   {
     id: "deepcipher-studio",
+    index: "06",
     repoName: "deepcipher.studio",
     title: "DeepCipher Studio",
-    tagline: "Digital studio & AI systems showcase engineered with Next.js, Three.js WebGL, GSAP, and Framer Motion.",
+    tagline:
+      "Agency & AI systems platform engineered with Next.js, Three.js WebGL shaders, GSAP, and Lenis.",
     category: "Studio & Web",
     categories: ["Studio & Web", "Full Stack"],
     problem:
-      "Establish a high-craft agency identity showcasing interactive WebGL design, AI engineering, and production web architecture.",
+      "Build a flagship creative engineering platform representing DeepCipher Studio's AI systems and interactive WebGL capabilities.",
     architecture:
-      "Next.js + TypeScript application utilizing React Three Fiber, Three.js post-processing, ShaderGradient, GSAP, Lenis smooth scroll, and Nodemailer contact pipelines.",
+      "Next.js + TypeScript frontend utilizing React Three Fiber, Drei, postprocessing, ShaderGradient, GSAP, and Framer Motion.",
+    implementation:
+      "Engineered interactive 3D scenes, custom scroll synchronization with Lenis, Sharp image optimization, and Playwright checks.",
     highlights: [
-      "Custom WebGL scenes and shaders with React Three Fiber & Drei",
-      "GSAP + Framer Motion choreography with Lenis smooth scrolling",
-      "Automated Playwright & Sharp tooling for visual validation and optimization",
+      "Interactive WebGL scenes built with React Three Fiber & Three.js",
+      "GSAP + Framer Motion choreography and Lenis smooth scroll",
+      "Live production deployment on Vercel",
     ],
-    stack: ["Next.js", "TypeScript", "Three.js", "GSAP", "Framer Motion", "Tailwind CSS", "Playwright"],
+    stack: [
+      "Next.js",
+      "TypeScript",
+      "Three.js",
+      "React Three Fiber",
+      "GSAP",
+      "Framer Motion",
+      "Playwright",
+    ],
     githubUrl: "https://github.com/deepakparagi/deepcipher.studio",
     liveUrl: "https://deepcipher-studio.vercel.app",
-    status: "Production / Live",
-    period: "2026",
-  },
-  {
-    id: "gadag-info",
-    repoName: "gadag_info",
-    title: "Gadag Info Community Platform",
-    tagline: "Bilingual Kannada-English digital platform built with Next.js, TypeScript, GSAP, and structured local updates.",
-    category: "Full Stack",
-    categories: ["Full Stack", "Studio & Web"],
-    problem:
-      "Organize local civic updates, events, and community information for a regional audience in an accessible bilingual interface.",
-    architecture:
-      "Migrated from a legacy Express/EJS application into a modern Next.js + TypeScript frontend with Tailwind CSS, GSAP, and Lenis.",
-    highlights: [
-      "Bilingual community content delivery with clean structured navigation",
-      "Incremental migration from legacy Express/EJS into modular Next.js TypeScript components",
-    ],
-    stack: ["Next.js", "TypeScript", "Tailwind CSS", "GSAP", "Express"],
-    githubUrl: "https://github.com/deepakparagi/gadag_info",
-    status: "Verified Build",
-    period: "2026",
-  },
-  {
-    id: "brown-sugar-dc",
-    repoName: "brown-sugar-dc",
-    title: "Brown Sugar Studio Experience",
-    tagline: "Interactive React + Vite + Three.js brand experience deployed on Vercel.",
-    category: "Studio & Web",
-    categories: ["Studio & Web"],
-    problem:
-      "Deliver a responsive, interactive brand showcase with smooth motion and 3D product presentation.",
-    architecture:
-      "Vite + React + TypeScript application using React Three Fiber, Framer Motion, Swiper, and Tailwind CSS.",
-    highlights: [
-      "3D interactive canvas components powered by Three.js",
-      "Lightweight Vite production bundle deployed on Vercel",
-    ],
-    stack: ["React", "TypeScript", "Vite", "Three.js", "Framer Motion", "Tailwind CSS"],
-    githubUrl: "https://github.com/deepakparagi/brown-sugar-dc",
-    liveUrl: "https://brown-sugar-dc.vercel.app",
-    status: "Production / Live",
+    screenshot: "/images/projects/deepcipher-studio.png",
+    status: "Live Deployment",
     period: "2026",
   },
 ];
@@ -240,249 +297,316 @@ export const ARCHITECTURE_STAGES: ArchitectureStage[] = [
   {
     id: "input",
     step: "01",
-    title: "User Input & Telemetry",
-    shortLabel: "User Input",
-    accent: "blue",
+    title: "Input Layer",
+    shortLabel: "Input Layer",
+    position: [-5.5, 0.3, 0],
+    geometry: "icosahedron",
+    color: "#22d3ee",
     purpose:
-      "Captures user prompts, uploaded documents (PDF/DOCX/XLSX), or structured datasets with strict client-side schema validation before anything hits backend compute.",
+      "Captures user prompts, multi-format documents (PDF, DOCX, PPTX, XLSX), and review streams with strict client-side schema validation.",
     implementation:
-      "Implemented across Next.js 15/16 + React Hook Form + Zod clients, supporting file uploads (Student-portal, outreach-platform) and real-time text inputs (CinePulse AI).",
-    protocols: ["REST JSON", "Multipart Upload", "Zod Validation"],
+      "Built with Next.js 15/16, React Hook Form, and Zod schemas across Student-portal, outreach-platform, and CinePulse AI.",
+    protocols: ["REST JSON", "Multipart Upload", "Zod Schema"],
     usedIn: ["Student-portal", "outreach-platform", "cinepulse-ai-sentiment-analysis"],
     samplePayload: `{
-  "query": "Summarize Module 3 RAG architecture",
-  "material_ids": [14, 15],
-  "top_k": 5,
-  "mode": "grounded"
+  "source": "module_notes.pdf",
+  "query": "Explain vector retrieval flow",
+  "top_k": 5
 }`,
   },
   {
-    id: "api",
+    id: "gateway",
     step: "02",
-    title: "API & Auth Gateway",
-    shortLabel: "API Layer",
-    accent: "emerald",
+    title: "API Gateway",
+    shortLabel: "API Gateway",
+    position: [-3.3, -0.45, 0.5],
+    geometry: "box",
+    color: "#6366f1",
     purpose:
-      "Enforces JWT authentication, rate limiting, Pydantic validation, and multi-tenant isolation before dispatching work to ML or LLM runners.",
+      "Enforces JWT authentication, per-tenant rate limiting, Pydantic v2 validation, and encrypted credential handling before model invocation.",
     implementation:
-      "Built with Python FastAPI + Pydantic v2 + SlowAPI (outreach-platform, Student-portal ML service), Flask 3 (CinePulse AI), and Spring Boot 3.4 + Spring Security (Student-portal core).",
-    protocols: ["FastAPI", "Pydantic v2", "JWT + SlowAPI"],
+      "FastAPI + SlowAPI + PyJWT + Fernet (outreach-platform), Spring Boot 3.4 + Spring Security (Student-portal), and Flask 3 (CinePulse AI).",
+    protocols: ["FastAPI", "Pydantic v2", "JWT · SlowAPI"],
     usedIn: ["outreach-platform", "Student-portal", "cinepulse-ai-sentiment-analysis"],
-    samplePayload: `POST /api/v1/rag/query
-Authorization: Bearer <jwt_token>
-X-RateLimit-Remaining: 58/min -> VALIDATED`,
+    samplePayload: `POST /v1/inference/query
+Authorization: Bearer <verified_jwt>
+RateLimit-Remaining: 59/min`,
   },
   {
     id: "retrieval",
     step: "03",
-    title: "Retrieval & Preprocessing",
-    shortLabel: "Retrieval / NLP",
-    accent: "purple",
+    title: "Retrieval Layer",
+    shortLabel: "Retrieval Layer",
+    position: [-1.1, 0.55, -0.4],
+    geometry: "octahedron",
+    color: "#8b5cf6",
     purpose:
-      "Parses raw documents into clean semantic chunks, computes dense vector embeddings or TF-IDF features, and retrieves top-k context with metadata filters.",
+      "Extracts raw document structure, splits text into overlapping semantic chunks, and normalizes tokens before vector lookup or ML scoring.",
     implementation:
-      "PyMuPDF & python-docx extract text; sentence-transformers encodes chunks stored in persistent ChromaDB (Student-portal). NLTK + TF-IDF vectorizes text for classification (CinePulse AI).",
-    protocols: ["ChromaDB", "Embeddings", "TF-IDF / NLTK"],
+      "PyMuPDF, python-docx, python-pptx, and openpyxl parse documents in Student-portal; NLTK + TF-IDF normalize text in CinePulse AI.",
+    protocols: ["PyMuPDF", "Chunking", "NLTK · TF-IDF"],
     usedIn: ["Student-portal", "cinepulse-ai-sentiment-analysis"],
-    samplePayload: `chunks_retrieved: 5 (cosine_sim >= 0.78)
-source: "module3_notes.pdf#page=12"
-context_tokens: 1,140`,
+    samplePayload: `extracted_pages: 24
+chunks_indexed: 68
+metadata: { material_id: 14, page: 12 }`,
   },
   {
-    id: "model",
+    id: "vectordb",
     step: "04",
-    title: "AI Model Inference",
-    shortLabel: "AI Model",
-    accent: "emerald",
+    title: "Embedding / Vector Database",
+    shortLabel: "Vector DB",
+    position: [1.1, -0.35, -0.3],
+    geometry: "dodecahedron",
+    color: "#22d3ee",
     purpose:
-      "Executes local LLM inference, cloud LLM generation, or deterministic ML classifiers with strict prompt templates and timeout guards.",
+      "Encodes chunks into dense semantic embeddings and executes metadata-filtered top-k similarity search for factual grounding.",
     implementation:
-      "Local LLM serving via Ollama (Student-portal), cloud LLM orchestration via OpenAI SDK / OpenRouter / Claude API (outreach-platform, ai-fitness-coach, Khans_Fitness), and Scikit-Learn Logistic Regression (CinePulse AI).",
-    protocols: ["Ollama", "OpenAI / Claude API", "Scikit-Learn"],
-    usedIn: ["Student-portal", "outreach-platform", "cinepulse-ai-sentiment-analysis", "ai-fitness-coach"],
-    samplePayload: `model: "ollama/llama3" | "gpt-4o" | "tfidf-logreg"
-latency_ms: 342
-guardrail: "factual_entity_grounding=PASS"`,
+      "sentence-transformers embedding pipeline backed by persistent ChromaDB collections in Student-portal/ml/app/vector_store.py.",
+    protocols: ["ChromaDB", "Sentence-Transformers", "Cosine Top-K"],
+    usedIn: ["Student-portal"],
+    samplePayload: `collection: "study_materials"
+hits: 5 (similarity >= 0.79)
+filter: { material_id: 14 }`,
   },
   {
-    id: "response",
+    id: "llm",
     step: "05",
-    title: "Grounded Response & Persistence",
-    shortLabel: "Response",
-    accent: "blue",
+    title: "LLM Inference",
+    shortLabel: "LLM Inference",
+    position: [3.3, 0.45, 0.4],
+    geometry: "torusKnot",
+    color: "#8b5cf6",
     purpose:
-      "Streams or returns validated JSON/Markdown outputs with source citations, persists state in relational DBs, and renders interactive dashboards.",
+      "Synthesizes grounded answers, drafts structured outreach, or runs deterministic ML classification with strict prompt constraints.",
     implementation:
-      "Persists telemetry and campaigns in PostgreSQL (SQLAlchemy/Alembic) or MySQL (Flyway/JPA), evaluates quality via eval_harness.py, and streams results to React / Recharts UIs.",
-    protocols: ["Streaming SSE", "PostgreSQL / MySQL", "Eval Harness"],
+      "Local Ollama serving (Student-portal/ml/app/ollama_client.py), OpenAI/OpenRouter/Claude APIs (outreach-platform, ai-fitness-coach, Khans_Fitness), and Scikit-Learn Logistic Regression (CinePulse AI).",
+    protocols: ["Ollama", "OpenAI · Claude API", "Scikit-Learn"],
+    usedIn: ["Student-portal", "outreach-platform", "ai-fitness-coach", "cinepulse-ai-sentiment-analysis"],
+    samplePayload: `runtime: "ollama/local" | "openai-compatible"
+eval_harness: "grounding_check=PASS"
+latency_ms: 318`,
+  },
+  {
+    id: "output",
+    step: "06",
+    title: "Output Layer",
+    shortLabel: "Output Layer",
+    position: [5.5, -0.2, 0],
+    geometry: "sphere",
+    color: "#38bdf8",
+    purpose:
+      "Streams structured responses with source references, persists state in relational databases, and updates interactive client visualizations.",
+    implementation:
+      "Persists runs and user telemetry in PostgreSQL (SQLAlchemy/Alembic) or MySQL (Flyway/JPA) and streams outputs to Next.js / Recharts UIs.",
+    protocols: ["Streaming SSE", "PostgreSQL · MySQL", "React UI"],
     usedIn: ["Student-portal", "outreach-platform", "cinepulse-ai-sentiment-analysis"],
     samplePayload: `{
   "status": "verified",
-  "citations": ["module3_notes.pdf#p12"],
-  "persisted_to": "postgresql://campaigns/42"
+  "citations": ["notes.pdf#p12"],
+  "stored_in": "postgresql"
 }`,
   },
 ];
 
-export const VERIFIED_SKILLS: SkillItem[] = [
+export const VERIFIED_SKILLS: SkillNode[] = [
   {
+    id: "python",
     name: "Python",
-    category: "Languages",
-    tier: "Core Engineering",
-    description: "Primary language for AI backends, ML inference services, RAG pipelines, and async automation.",
+    domain: "Programming",
+    tier: "Core Skill",
+    description: "Primary engineering language for AI services, ML pipelines, RAG retrieval, and async APIs.",
     project: "Student-portal & outreach-platform",
-    application: "Built FastAPI services, document parsers, vector search modules, and pytest suites.",
+    practicalUse: "FastAPI microservices, PyMuPDF document pipelines, ChromaDB indexing, and pytest suites.",
+    position: [-3.2, 1.4, 0.4],
   },
   {
+    id: "typescript",
     name: "TypeScript",
-    category: "Languages",
-    tier: "Core Engineering",
-    description: "Strictly typed frontend engineering across modern React and Next.js applications.",
+    domain: "Programming",
+    tier: "Core Skill",
+    description: "Strongly typed frontend architecture across Next.js App Router and React applications.",
     project: "deepcipher.studio & Student-portal",
-    application: "52.5% of total verified public codebase volume across 12+ Next.js & Vite apps.",
+    practicalUse: "52.5% of verified public codebase volume across production web interfaces.",
+    position: [-2.4, 2.0, -0.6],
   },
   {
+    id: "javascript",
     name: "JavaScript",
-    category: "Languages",
-    tier: "Core Engineering",
-    description: "Client-side interactivity, Vite bundling, and DOM tooling.",
+    domain: "Programming",
+    tier: "Core Skill",
+    description: "Client-side scripting, Vite builds, and browser canvas interactions.",
     project: "Deepak-Paragi-Portfolio & signify-studio",
-    application: "Interactive canvas signature tools, React UIs, and API integrations.",
+    practicalUse: "Interactive React components and canvas-based UI tooling.",
+    position: [-3.6, 0.5, -0.7],
   },
   {
-    name: "Java",
-    category: "Languages",
-    tier: "Applied in Projects",
-    description: "Enterprise backend APIs and role-based security using Java 21 and Spring Boot.",
-    project: "Student-portal",
-    application: "Auth, student/parent/admin role workflows, and Flyway-managed MySQL persistence.",
-  },
-  {
+    id: "sql",
     name: "SQL",
-    category: "Languages",
-    tier: "Core Engineering",
+    domain: "Programming",
+    tier: "Core Skill",
     description: "Relational schema design, migrations, and transactional querying.",
-    project: "Student-portal & outreach-platform",
-    application: "PostgreSQL with Alembic and MySQL with Flyway migrations.",
-  },
-  {
-    name: "RAG & ChromaDB",
-    category: "AI / GenAI / ML",
-    tier: "Core Engineering",
-    description: "Chunking, dense embeddings, metadata filtering, and grounded document retrieval.",
-    project: "Student-portal (ml/app/vector_store.py)",
-    application: "Persistent ChromaDB vector retrieval paired with sentence-transformers and PyMuPDF.",
-  },
-  {
-    name: "LLM Applications",
-    category: "AI / GenAI / ML",
-    tier: "Core Engineering",
-    description: "Structured prompt orchestration across OpenAI SDK, OpenRouter, Claude API, and local Ollama.",
-    project: "outreach-platform, ai-fitness-coach, Khans_Fitness",
-    application: "Automated personalized email drafting, workout/diet generation, and local AI tutoring.",
-  },
-  {
-    name: "Scikit-Learn & NLP",
-    category: "AI / GenAI / ML",
-    tier: "Core Engineering",
-    description: "Classical ML classification pipelines with explainable feature weighting.",
-    project: "cinepulse-ai-sentiment-analysis",
-    application: "TF-IDF vectorization + Logistic Regression with NLTK preprocessing and joblib export.",
-  },
-  {
-    name: "Pandas & NumPy",
-    category: "AI / GenAI / ML",
-    tier: "Core Engineering",
-    description: "Structured dataset ingestion, spreadsheet parsing, and numerical preprocessing.",
     project: "outreach-platform & Student-portal",
-    application: "Excel/CSV ingestion pipelines and vector/tabular data preparation.",
+    practicalUse: "PostgreSQL (Alembic) and MySQL (Flyway) database schemas.",
+    position: [-1.8, 1.1, 0.9],
   },
   {
-    name: "Ollama (Local LLMs)",
-    category: "AI / GenAI / ML",
-    tier: "Applied in Projects",
-    description: "Local model serving and custom Modelfile tuning with benchmark harnesses.",
-    project: "Student-portal (ml/app/ollama_client.py)",
-    application: "Offline document summarization & Q&A evaluation via Modelfile.tutor and eval_harness.py.",
-  },
-  {
-    name: "FastAPI",
-    category: "Backend & Databases",
-    tier: "Core Engineering",
-    description: "High-performance async Python REST APIs with Pydantic validation and OpenAPI schemas.",
-    project: "outreach-platform & Student-portal",
-    application: "Serving ML/RAG inference endpoints and multi-tenant campaign APIs.",
-  },
-  {
-    name: "Flask",
-    category: "Backend & Databases",
-    tier: "Applied in Projects",
-    description: "Lightweight Python WSGI APIs with Gunicorn and CORS support.",
-    project: "cinepulse-ai-sentiment-analysis",
-    application: "Serving real-time sentiment classification endpoints to the React dashboard.",
-  },
-  {
-    name: "Spring Boot 3",
-    category: "Backend & Databases",
-    tier: "Applied in Projects",
-    description: "Java 21 REST backend with Spring Security, JPA, and JWT authentication.",
+    id: "java",
+    name: "Java",
+    domain: "Programming",
+    tier: "Used in Implementation",
+    description: "Java 21 backend API development within multi-service architectures.",
     project: "Student-portal",
-    application: "Core educational portal service coordinating MySQL data and Python ML microservices.",
+    practicalUse: "Spring Boot 3.4 REST controllers, JWT security, and JPA persistence.",
+    position: [-2.9, -0.3, 0.9],
   },
   {
-    name: "PostgreSQL & MySQL",
-    category: "Backend & Databases",
-    tier: "Core Engineering",
-    description: "Production relational databases managed with SQLAlchemy/Alembic and Flyway.",
+    id: "scikit-learn",
+    name: "Scikit-Learn & NLP",
+    domain: "AI / ML",
+    tier: "Core Skill",
+    description: "Classical ML classification pipelines with TF-IDF, Logistic Regression, and NLTK.",
+    project: "cinepulse-ai-sentiment-analysis",
+    practicalUse: "Explainable movie review sentiment classification served via Flask.",
+    position: [-0.4, 1.8, 0.7],
+  },
+  {
+    id: "pandas-numpy",
+    name: "Pandas & NumPy",
+    domain: "AI / ML",
+    tier: "Core Skill",
+    description: "Tabular dataset ingestion, preprocessing, and numerical vector operations.",
     project: "outreach-platform & Student-portal",
-    application: "Storing multi-tenant campaign runs, student telemetry, and auth records.",
+    practicalUse: "Spreadsheet ingestion (CSV/XLSX) and ML feature pipelines.",
+    position: [0.4, 2.2, -0.5],
   },
   {
+    id: "rag",
+    name: "RAG Pipelines",
+    domain: "GenAI / LLM",
+    tier: "Core Skill",
+    description: "End-to-end document chunking, dense retrieval, and grounded generation.",
+    project: "Student-portal (ml/app/vector_store.py)",
+    practicalUse: "Grounded Q&A and factual quiz generation over student study materials.",
+    position: [1.5, 1.5, 0.6],
+  },
+  {
+    id: "llm-apps",
+    name: "LLM Orchestration",
+    domain: "GenAI / LLM",
+    tier: "Core Skill",
+    description: "Structured LLM workflows via OpenAI SDK, OpenRouter, Claude API, and Ollama.",
+    project: "outreach-platform, ai-fitness-coach, Khans_Fitness",
+    practicalUse: "Personalized campaign drafting, workout/diet synthesis, and local AI tutoring.",
+    position: [2.4, 0.8, -0.4],
+  },
+  {
+    id: "ollama",
+    name: "Ollama & Sentence-Transformers",
+    domain: "GenAI / LLM",
+    tier: "Core Skill",
+    description: "Local LLM serving and dense embedding generation with evaluation harnesses.",
+    project: "Student-portal (ml/app/ollama_client.py)",
+    practicalUse: "Offline inference via Modelfile.tutor and automated RAG evaluation.",
+    position: [1.2, 0.5, -0.9],
+  },
+  {
+    id: "fastapi",
+    name: "FastAPI",
+    domain: "Backend",
+    tier: "Core Skill",
+    description: "High-performance async Python REST APIs with Pydantic validation.",
+    project: "outreach-platform & Student-portal",
+    practicalUse: "AI/ML inference services and multi-tenant campaign orchestration.",
+    position: [0.1, -0.6, 0.9],
+  },
+  {
+    id: "flask",
+    name: "Flask",
+    domain: "Backend",
+    tier: "Used in Implementation",
+    description: "Lightweight Python WSGI APIs with Gunicorn.",
+    project: "cinepulse-ai-sentiment-analysis",
+    practicalUse: "Serving NLP sentiment inference endpoints.",
+    position: [-0.9, -1.2, 0.2],
+  },
+  {
+    id: "spring-boot",
+    name: "Spring Boot 3",
+    domain: "Backend",
+    tier: "Used in Implementation",
+    description: "Structured Java backend with Spring Security and Flyway.",
+    project: "Student-portal",
+    practicalUse: "Role-based auth and data coordination with the Python ML service.",
+    position: [-0.1, -1.6, -0.8],
+  },
+  {
+    id: "nextjs-react",
     name: "Next.js & React",
-    category: "Frontend & Motion",
-    tier: "Core Engineering",
-    description: "App Router, React 18/19 interfaces, static exports, and full-stack TypeScript web apps.",
+    domain: "Frontend",
+    tier: "Core Skill",
+    description: "Modern React 18/19 and Next.js App Router web applications.",
     project: "deepcipher.studio, Student-portal, outreach-platform",
-    application: "Production dashboards, interactive UIs, and agency web platforms.",
+    practicalUse: "Interactive AI dashboards, studio platforms, and static exports.",
+    position: [2.8, -0.6, 0.7],
   },
   {
+    id: "three-gsap",
+    name: "Three.js, R3F & GSAP",
+    domain: "Frontend",
+    tier: "Core Skill",
+    description: "Interactive WebGL scenes, custom shaders, and scroll choreography.",
+    project: "deepcipher.studio, Khans_Fitness, deepcipher-portfolio",
+    practicalUse: "3D neural environments, spatial UI showcases, and motion systems.",
+    position: [3.4, -1.4, -0.3],
+  },
+  {
+    id: "tailwind-framer",
     name: "Tailwind CSS & Framer Motion",
-    category: "Frontend & Motion",
-    tier: "Core Engineering",
-    description: "Utility-first design systems paired with physics-based UI animations.",
-    project: "deepcipher.studio, Khans_Fitness, cinepulse-ai-sentiment-analysis",
-    application: "Dark-first interfaces, responsive layouts, and interactive state transitions.",
+    domain: "Frontend",
+    tier: "Core Skill",
+    description: "Architectural CSS systems and fluid micro-interactions.",
+    project: "deepcipher.studio & cinepulse-ai-sentiment-analysis",
+    practicalUse: "Dark-first interfaces and responsive layout transitions.",
+    position: [2.1, -1.6, 0.2],
   },
   {
-    name: "Three.js & GSAP",
-    category: "Frontend & Motion",
-    tier: "Applied in Projects",
-    description: "Interactive 3D WebGL canvases and timeline-driven scroll choreography.",
-    project: "deepcipher.studio, brown-sugar-dc, Student-portal",
-    application: "React Three Fiber scenes and kinetic UI sequences.",
+    id: "chromadb",
+    name: "ChromaDB",
+    domain: "Databases",
+    tier: "Core Skill",
+    description: "Persistent vector storage for semantic similarity retrieval.",
+    project: "Student-portal",
+    practicalUse: "Vector indexing and metadata-filtered RAG lookups.",
+    position: [0.8, 0.1, 1.3],
   },
   {
-    name: "Docker & Docker Compose",
-    category: "Developer Tools",
-    tier: "Applied in Projects",
-    description: "Multi-container orchestration for Python ML, Java/FastAPI backends, and databases.",
-    project: "Student-portal & outreach-platform",
-    application: "Containerized local stacks tying together frontend, backend, ML service, and DBs.",
-  },
-  {
-    name: "Git & GitHub Actions",
-    category: "Developer Tools",
-    tier: "Core Engineering",
-    description: "Version control, CI/CD pipelines, and automated GitHub Pages / telemetry workflows.",
-    project: "deepakparagi & deepcipher-portfolio",
-    application: "Automated daily GitHub GraphQL metric generation and static site deployments.",
-  },
-  {
-    name: "pytest & Playwright",
-    category: "Developer Tools",
-    tier: "Applied in Projects",
-    description: "Automated backend API tests and end-to-end browser verification.",
+    id: "postgres-mysql",
+    name: "PostgreSQL & MySQL",
+    domain: "Databases",
+    tier: "Core Skill",
+    description: "Relational persistence via SQLAlchemy/Alembic and JPA/Flyway.",
     project: "outreach-platform & Student-portal",
-    application: "Async API unit tests (pytest-asyncio) and UI/a11y verification.",
+    practicalUse: "Transactional storage for campaigns, auth, and analytics.",
+    position: [1.3, -0.8, -1.2],
+  },
+  {
+    id: "docker",
+    name: "Docker & Compose",
+    domain: "Developer Tools",
+    tier: "Used in Implementation",
+    description: "Multi-container development and service orchestration.",
+    project: "Student-portal & outreach-platform",
+    practicalUse: "Tying together frontend, backend, ML services, and databases.",
+    position: [-1.6, -1.8, -0.9],
+  },
+  {
+    id: "git-actions",
+    name: "Git, GitHub Actions & pytest",
+    domain: "Developer Tools",
+    tier: "Core Skill",
+    description: "CI/CD workflows, automated telemetry sync, and async API testing.",
+    project: "deepakparagi, deepcipher-portfolio, outreach-platform",
+    practicalUse: "Automated GitHub Pages builds, daily GraphQL metrics, and backend tests.",
+    position: [-2.6, -1.5, 0.1],
   },
 ];

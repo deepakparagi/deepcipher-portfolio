@@ -45,7 +45,7 @@ export default function HeroSection({ prefs }: { prefs: ExperiencePrefs }) {
   return (
     <section
       id="intro"
-      className="relative min-h-screen w-full overflow-hidden flex items-center pt-20 pb-16 px-6 lg:px-12 hairline-grid"
+      className="relative min-h-screen w-full overflow-hidden flex items-center pt-20 pb-16 px-5 sm:px-6 lg:px-12 hairline-grid"
     >
       {/* Atmospheric obsidian lighting */}
       <div className="pointer-events-none absolute -top-40 left-1/4 w-[36rem] h-[36rem] rounded-full bg-indigo-600/12 blur-[150px]" />
@@ -74,18 +74,18 @@ export default function HeroSection({ prefs }: { prefs: ExperiencePrefs }) {
           initial={prefs.reducedMotion ? false : { opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
-          className="max-w-2xl space-y-8"
+          className="w-full max-w-2xl space-y-7 sm:space-y-8 min-w-0"
         >
-          <div className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.24em] text-slate-400">
+          <div className="flex flex-wrap items-center gap-3 font-mono text-[11px] uppercase tracking-[0.18em] sm:tracking-[0.24em] text-slate-400">
             <span className="w-8 h-px bg-cyan-400/60" />
             <span>DeepCipherAI · Research &amp; Systems</span>
           </div>
 
           <div className="space-y-3">
-            <p className="font-mono text-xs sm:text-sm tracking-[0.28em] uppercase text-cyan-300">
+            <p className="font-mono text-xs sm:text-sm tracking-[0.22em] sm:tracking-[0.28em] uppercase text-cyan-300">
               {PROFILE_INFO.name}
             </p>
-            <h1 className="font-display text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-white leading-[0.98]">
+            <h1 className="font-display text-[1.95rem] sm:text-6xl lg:text-7xl font-bold tracking-tight text-white leading-[0.98] break-words">
               AI ENGINEER
               <span className="block mt-2 text-transparent bg-clip-text bg-gradient-to-r from-slate-100 via-cyan-200 to-indigo-300">
                 {PROFILE_INFO.headline}
@@ -100,7 +100,7 @@ export default function HeroSection({ prefs }: { prefs: ExperiencePrefs }) {
           <div className="flex flex-wrap items-center gap-4 pt-2">
             <MagneticButton
               href="#work"
-              className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-white text-[#040508] text-xs font-mono font-semibold uppercase tracking-widest hover:bg-cyan-200"
+              className="inline-flex items-center gap-2.5 px-4 sm:px-6 py-3 sm:py-3.5 rounded-full bg-white text-[#040508] text-xs font-mono font-semibold uppercase tracking-widest hover:bg-cyan-200"
             >
               Explore My Work
               <ArrowDownRight className="w-4 h-4" />
@@ -110,7 +110,7 @@ export default function HeroSection({ prefs }: { prefs: ExperiencePrefs }) {
               href={PROFILE_INFO.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full border border-white/15 bg-white/[0.03] text-slate-200 text-xs font-mono uppercase tracking-widest hover:border-cyan-400/60 hover:text-white"
+              className="inline-flex items-center gap-2.5 px-4 sm:px-6 py-3 sm:py-3.5 rounded-full border border-white/15 bg-white/[0.03] text-slate-200 text-xs font-mono uppercase tracking-widest hover:border-cyan-400/60 hover:text-white"
             >
               GitHub Profile
               <ArrowUpRight className="w-4 h-4 text-cyan-300" />
